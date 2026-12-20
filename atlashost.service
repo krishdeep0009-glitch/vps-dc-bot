@@ -1,0 +1,16 @@
+[Unit]
+Description=AtlasHost Discord VPS Manager
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/atlashost
+EnvironmentFile=/opt/atlashost/.env
+ExecStart=/opt/atlashost/venv/bin/python /opt/atlashost/bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
